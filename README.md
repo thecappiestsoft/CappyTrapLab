@@ -1,5 +1,7 @@
 # CappyTrapLab
 
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [CappyTrapLab na CappySoft.pl](https://cappysoft.pl/2026/12/25/cappytraplab/)
+
 **Uczniowie wymyślają przekonujące błędne odpowiedzi, a klasa głosuje, która jest prawdziwa.** Nauczyciel dostaje mapę błędnych przekonań klasy. Dowolny przedmiot, od klasy 6. W przeglądarce, bez kont, po polsku i angielsku.
 
 Otwórz `index.html` albo jednoplikową wersję `dist/CappyTrapLab.html`. Pokój z telefonami wymaga internetu; tryb bez telefonów i ćwiczenia działają offline.
