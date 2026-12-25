@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KapiTrapLab – pułapki i mapa błędów klasy</title>
+<title>CappyTrapLab – pułapki i mapa błędów klasy</title>
 <meta name="description" content="Uczniowie wymyślają przekonujące błędne odpowiedzi, a klasa głosuje na żywo. Nauczyciel dostaje mapę błędnych przekonań. Za darmo, bez kont.">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iNCIgeT0iMTAiIHdpZHRoPSI1NiIgaGVpZ2h0PSI0NCIgcng9IjYiIGZpbGw9IiNlM2I4NzgiLz48cGF0aCBkPSJNMTQgNDRWMjJoMzZ2MjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVlNmE3MyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTEyIDQ0aDQwIiBzdHJva2U9IiM1ZTZhNzMiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTIyIDM4bDIwLTN2LTdaIiBmaWxsPSIjYTMxOTBmIi8+PC9zdmc+Cg==">
 <style>
-/* KapiTrapLab: sosnowa deseczka pułapki, czerwony nadruk, stalowa sprężyna */
+/* CappyTrapLab: sosnowa deseczka pułapki, czerwony nadruk, stalowa sprężyna */
 :root{--pine:#ecc98f;--grain:#dfb775;--ink:#28180f;--dim:#654a35;--red:#9c180e;--redfg:#fff;--paper:#fffdf9;--card:#fffdf9;--line:#b98f56;--steel:#5e6a73;--ok:#14603d;--okbg:#dff0e4;--bad:#fbe3dc;--focus:#1552c0;--page:#f7f1e7;
 --slab:Rockwell,"Rockwell Nova","Roboto Slab","Noto Serif",Georgia,serif;--sans:system-ui,"Segoe UI",Roboto,sans-serif;color-scheme:light}
 :root[data-theme=dark]{--pine:#2f2219;--grain:#392a1f;--ink:#f6e9d8;--dim:#cfb596;--red:#ff9c85;--redfg:#2a0c06;--paper:#3a2b21;--card:#3a2b21;--line:#77593b;--steel:#9fadb7;--ok:#8fdcb0;--okbg:#1f3d2d;--bad:#55261c;--focus:#9cc2ff;--page:#231913;color-scheme:dark}
@@ -68,16 +68,16 @@ a{color:var(--red)}.row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;align
 <div id="toast" role="status"></div>
 <div id="print"></div>
 <footer>© 2026 <a href="https://cappysoft.pl">CappySoft.pl</a></footer>
-<noscript>KapiTrapLab wymaga JavaScriptu. This app needs JavaScript.</noscript>
+<noscript>CappyTrapLab wymaga JavaScriptu. This app needs JavaScript.</noscript>
 <script>
-/* KapiRoom 1.1 – pokoje klasowe bez kont i bez własnego serwera, w jednym pliku bez zależności.
+/* CappyRoom 1.1 – pokoje klasowe bez kont i bez własnego serwera, w jednym pliku bez zależności.
    Prowadzący (rzutnik) jest źródłem prawdy; uczestnicy dołączają kodem, linkiem albo kodem QR.
    Treść jest szyfrowana między przeglądarkami. Publiczne brokery MQTT widzą tylko szyfrogramy, a gdy sieć pozwala,
    dane idą bezpośrednio (WebRTC). Opis API, modelu bezpieczeństwa i ograniczeń: README.md.
-   Klient MQTT i pomysł z przekaźnikiem: KapiPlanner; generator QR: CappyCad (oba CappySoft.pl, MIT).
+   Klient MQTT i pomysł z przekaźnikiem: CappyPlanner; generator QR: CappyCad (oba CappySoft.pl, MIT).
    Licencja MIT. © 2026 CappySoft.pl */
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory(); else root.KapiRoom = factory();
+  if (typeof module === 'object' && module.exports) module.exports = factory(); else root.CappyRoom = factory();
 })(typeof self !== 'undefined' ? self : globalThis, function () {
 'use strict';
 const VERSION = '1.1.0';
@@ -158,7 +158,7 @@ class Emitter {
   /** nasłuch; zwraca funkcję, która go wyłącza */
   on(ev, fn) { for (const e of ev.split(' ')) { if (!this._l.has(e)) this._l.set(e, new Set()); this._l.get(e).add(fn); } return () => this.off(ev, fn); }
   off(ev, fn) { for (const e of ev.split(' ')) { const s = this._l.get(e); if (s) s.delete(fn); } }
-  emit(ev, arg) { const s = this._l.get(ev); if (s) for (const fn of [...s]) { try { fn(arg); } catch (e) { console.error('KapiRoom:', ev, e); } } }
+  emit(ev, arg) { const s = this._l.get(ev); if (s) for (const fn of [...s]) { try { fn(arg); } catch (e) { console.error('CappyRoom:', ev, e); } } }
 }
 /** zegar, który nie zwalnia w karcie schowanej w tle (Worker); gdy Worker niedostępny – zwykły interwał */
 function ticker(ms, fn) {
@@ -172,7 +172,7 @@ function ticker(ms, fn) {
   const iv = setInterval(fn, ms); return () => clearInterval(iv);
 }
 /** zadania asynchroniczne po kolei, żeby wiadomości się nie wyprzedzały */
-const serial = () => { let p = Promise.resolve(); return fn => (p = p.then(fn).catch(e => { if (!e || !/^(Operation|Data|Syntax)Error$/.test(e.name)) console.warn('KapiRoom:', e); })); };
+const serial = () => { let p = Promise.resolve(); return fn => (p = p.then(fn).catch(e => { if (!e || !/^(Operation|Data|Syntax)Error$/.test(e.name)) console.warn('CappyRoom:', e); })); };
 
 /* ============ kryptografia ============ */
 const EC = { name: 'ECDH', namedCurve: 'P-256' }, DS = { name: 'ECDSA', namedCurve: 'P-256' }, SG = { name: 'ECDSA', hash: 'SHA-256' };
@@ -884,7 +884,7 @@ class Host extends Emitter {
   _unique(n, me) { const t = new Set([...this._people.values()].filter(p => p !== me).map(p => p.nick && p.nick.toLowerCase())); let k = n; for (let i = 2; t.has(k.toLowerCase()); i++) k = n + ' ' + i; return k; }
   _smallest() { const c = new Map(this._teams.map(t => [t.id, 0])); for (const p of this._people.values()) if (c.has(p.team)) c.set(p.team, c.get(p.team) + 1); return [...c].sort((a, b) => a[1] - b[1])[0][0]; }
   _view(p) { return { id: p.id, nick: p.nick, want: p.want, team: p.team, pilot: p.pilot, role: this._roleOf(p), online: p.on, version: p.ver || '', via: dcOpen(p) ? 'p2p' : 'relay', data: p.data }; }
-  _need(id) { const p = this._people.get(id); if (!p) throw new Error('KapiRoom: nie ma uczestnika ' + id); return p; }
+  _need(id) { const p = this._people.get(id); if (!p) throw new Error('CappyRoom: nie ma uczestnika ' + id); return p; }
 
   /* ---- API: pokój ---- */
   /** kod do pokazania na rzutniku, np. K7MX-4QTR */
@@ -951,7 +951,7 @@ class Host extends Emitter {
   /* ---- API: głosowanie ---- */
   /** { question, options: [{ id, text, ... }], seconds, anonymous, pick, allowChange, autoClose, meta, validate(osoba, wybór) } */
   openRound(o) {
-    if (this._round && this._round.open) this.closeRound('replaced'); const opts = (o.options || []).map((x, i) => (typeof x === 'object' ? Object.assign({}, clone(x), { id: String(x.id != null ? x.id : i) }) : { id: String(i), text: String(x) })); if (opts.length < 2 || new Set(opts.map(x => x.id)).size !== opts.length) throw new Error('KapiRoom: runda potrzebuje co najmniej dwóch odpowiedzi o różnych id');
+    if (this._round && this._round.open) this.closeRound('replaced'); const opts = (o.options || []).map((x, i) => (typeof x === 'object' ? Object.assign({}, clone(x), { id: String(x.id != null ? x.id : i) }) : { id: String(i), text: String(x) })); if (opts.length < 2 || new Set(opts.map(x => x.id)).size !== opts.length) throw new Error('CappyRoom: runda potrzebuje co najmniej dwóch odpowiedzi o różnych id');
     this._round = { id: b64(rnd(6)), question: o.question == null ? '' : clone(o.question), options: opts, open: true, startedAt: Date.now(), endsAt: o.seconds ? Date.now() + o.seconds * 1000 : 0, anonymous: !!o.anonymous, pick: Math.max(1, Math.min(opts.length, o.pick || 1)), allowChange: !o.anonymous && o.allowChange !== false, autoClose: !!o.autoClose, meta: clone(o.meta), result: null, votes: new Map(), voted: new Set(), tally: {}, why: '', validate: o.validate || null };
     this._touch('v'); this.emit('round', this.round); return this.round;
   }
@@ -1176,7 +1176,7 @@ return {
 
 </script>
 <script>
-/* KapiTrapLab: logika gry bez ekranu i sieci. Działa w przeglądarce (window.KTL) i w Node (testy).
+/* CappyTrapLab: logika gry bez ekranu i sieci. Działa w przeglądarce (window.KTL) i w Node (testy).
    Pytanie: { id, s: przedmiot, l: poziom, q, a: poprawna, e: wyjaśnienie, t: [[pułapka, dlaczego kusi], …], img?, pt?: [x, y] (poprawne miejsce na obrazku) } */
 (function (root) {
   'use strict';
@@ -2507,7 +2507,7 @@ V.panel = (T, send, X = {}) => {
 (function (K) {
 'use strict';
 const { h, L, btn } = K, V = K.V, $ = id => document.getElementById(id), J = JSON.stringify;
-const qs = new URLSearchParams(location.search), CFG = K.CFG = () => ({ app: 'kapitraplab', lang: K.lang, nicks: 'generated', ...(location.protocol === 'file:' ? { joinUrl: 'https://app.cappysoft.pl/KapiTrapLab/' } : {}), ...(/^\d+$/.test(qs.get('broker') || '') ? { brokers: ['ws://127.0.0.1:' + qs.get('broker')] } : {}), ...(qs.has('local') ? { local: true } : {}) });
+const qs = new URLSearchParams(location.search), CFG = K.CFG = () => ({ app: 'kapitraplab', lang: K.lang, nicks: 'generated', ...(location.protocol === 'file:' ? { joinUrl: 'https://app.cappysoft.pl/CappyTrapLab/' } : {}), ...(/^\d+$/.test(qs.get('broker') || '') ? { brokers: ['ws://127.0.0.1:' + qs.get('broker')] } : {}), ...(qs.has('local') ? { local: true } : {}) });
 const NAMES = new Set(['next', 'pause', 'time', 'skip', 'end', 'edit', 'say', 'aloud', 'why', 'hand', 'label', 'tt']);
 
 /* ================= komputer prowadzącego ================= */
@@ -2584,10 +2584,10 @@ class Lesson {
   draw() {
     const root = $('app'), G = this.G, r = this.room, both = this.view === 'both', stageOn = this.view === 'stage' || both, panelOn = this.view === 'panel' || both; if (!this.box) { this.box = h('div.lesson', h('div.lbar'), h('div.stage'), h('div.panel')); root.replaceChildren(this.box); document.body.dataset.view = 'lesson'; }
     const [bar, st, pn] = this.box.children, send = (n, ...a) => this.cmd(n, ...a), pilot = r && r.people.some(p => p.pilot && p.online);
-    K.mount(bar, h('strong.logo', 'KapiTrapLab'), r ? [h('span.code', L('Kod: ', 'Code: '), h('b', r.displayCode)), h('span', K.n(K.present(G).length, 'osoba osoby osób', 'person people')), r.status === 'reconnecting' ? h('span.warn', L('Łączę ponownie…', 'Reconnecting…')) : r.status === 'replaced' ? h('span.warn', L('Lekcja otwarta w innej karcie', 'Lesson open in another tab')) : null] : h('span', L('bez telefonów', 'no phones')), h('span.sp'), both ? null : [btn(L('Rzutnik', 'Projector'), () => this.setView('stage'), this.view === 'stage' ? 'on' : '', { 'aria-pressed': this.view === 'stage' }), btn(L('Panel', 'Panel'), () => this.setView('panel'), this.view === 'panel' ? 'on' : '', { 'aria-pressed': this.view === 'panel' })], btn(L('Okno na rzutnik', 'Projector window'), () => this.openWindow()), btn(K.store.get('mute', false) ? L('Dźwięk: nie', 'Sound: off') : L('Dźwięk: tak', 'Sound: on'), () => { K.store.set('mute', !K.store.get('mute', false)); this.draw(); }));
+    K.mount(bar, h('strong.logo', 'CappyTrapLab'), r ? [h('span.code', L('Kod: ', 'Code: '), h('b', r.displayCode)), h('span', K.n(K.present(G).length, 'osoba osoby osób', 'person people')), r.status === 'reconnecting' ? h('span.warn', L('Łączę ponownie…', 'Reconnecting…')) : r.status === 'replaced' ? h('span.warn', L('Lekcja otwarta w innej karcie', 'Lesson open in another tab')) : null] : h('span', L('bez telefonów', 'no phones')), h('span.sp'), both ? null : [btn(L('Rzutnik', 'Projector'), () => this.setView('stage'), this.view === 'stage' ? 'on' : '', { 'aria-pressed': this.view === 'stage' }), btn(L('Panel', 'Panel'), () => this.setView('panel'), this.view === 'panel' ? 'on' : '', { 'aria-pressed': this.view === 'panel' })], btn(L('Okno na rzutnik', 'Projector window'), () => this.openWindow()), btn(K.store.get('mute', false) ? L('Dźwięk: nie', 'Sound: off') : L('Dźwięk: tak', 'Sound: on'), () => { K.store.set('mute', !K.store.get('mute', false)); this.draw(); }));
     st.hidden = !stageOn; pn.hidden = !panelOn; if (stageOn) {
       const s = this.stage(), last = this.seq !== G.seq || this.lk !== K.lang; this.lk = K.lang; st.dataset.ph = G.ph; st.classList.toggle('fresh', last); this.seq = G.seq; K.mount(st, s, both ? null : this.dock(send, pilot));
-      if (this.joinEl && !this.joinUi && this.joinEl.isConnected) this.joinUi = KapiRoom.ui.host(this.joinEl, r, { lang: K.lang, end: false });
+      if (this.joinEl && !this.joinUi && this.joinEl.isConnected) this.joinUi = CappyRoom.ui.host(this.joinEl, r, { lang: K.lang, end: false });
     }
     if (panelOn) K.mount(pn, V.panel(this.data(), send, { end: G.ph === 'end' ? this.end() : null, extra: this.extra() }));
   }
@@ -2596,20 +2596,20 @@ class Lesson {
     return h('div.dock', need ? [btn(need, () => { this.back = 'stage'; this.view = 'panel'; this.draw(); }, 'go big'), G.ph === 'pick' ? h('span.hint', L('Panel pokazuje wpisy uczniów. Zasłoń rzutnik albo użyj telefonu jako pilota.', 'The panel shows pupils’ entries. Blank the projector or use your phone as a remote.')) : null] : btn({ lobby: L('Zacznij lekcję', 'Start the lesson'), vote: L('Pokaż wynik', 'Show the result') }[G.ph] || L('Dalej', 'Next'), () => send('next'), 'go big'), K.left(G) ? btn('+30 s', () => send('time', 30)) : null);
   }
   extra() {
-    const r = this.room; if (!r) return this.G.ph === 'end' ? null : h('p.hint', L('Karty z literami A–D do wydruku są w pomocy na stronie głównej.', 'Printable A–D letter cards are in the help section on the home page.')); if (!this.ppl) { this.ppl = h('div'); this.pplUi = KapiRoom.ui.people(this.ppl, r, { lang: K.lang, pilot: true, teams: !!this.G.opts.teams }); this.jn2 = h('div'); this.jn2Ui = KapiRoom.ui.host(this.jn2, r, { lang: K.lang, end: false }); }
+    const r = this.room; if (!r) return this.G.ph === 'end' ? null : h('p.hint', L('Karty z literami A–D do wydruku są w pomocy na stronie głównej.', 'Printable A–D letter cards are in the help section on the home page.')); if (!this.ppl) { this.ppl = h('div'); this.pplUi = CappyRoom.ui.people(this.ppl, r, { lang: K.lang, pilot: true, teams: !!this.G.opts.teams }); this.jn2 = h('div'); this.jn2Ui = CappyRoom.ui.host(this.jn2, r, { lang: K.lang, end: false }); }
     return [h('details.people', { k: 'room' }, h('summary', L('Kod pokoju i QR', 'Room code and QR')), this.jn2), h('details.people', { k: 'conn' }, h('summary', L('Połączone urządzenia, drużyny i telefon jako pilot', 'Connected devices, teams and phone as remote')), h('p.hint', L('Dołącz swoim telefonem jak uczeń i kliknij przy nim „To mój telefon”. Dostanie ten panel, a komputer może cały czas pokazywać rzutnik.', 'Join with your own phone like a pupil and press “This is my phone” next to it. It gets this panel while the computer keeps showing the projector view.')), this.G.opts.teams ? btn(L('Wymieszaj drużyny', 'Shuffle teams'), () => r.shuffleTeams()) : null, this.ppl)];
   }
   end() { return [this.map && this.map.questions.length ? K.mapView(this.map) : h('p', L('W tej lekcji nie zebrano pułapek.', 'No traps were collected in this lesson.')), h('div.row', btn(L('Zakończ i wróć na stronę główną', 'Finish and go home'), () => { this.stop(true); K.home(); }, 'go'))]; }
 }
 
 K.startLesson = async (questions, opts, view) => {
-  const G = K.newGame(questions, { ...opts, lang: K.lang }); let room = null; if (!opts.hand) { room = await KapiRoom.create(CFG()); if (opts.teams) room.setTeams(V.TEAMS().slice(0, opts.teams), 'auto'); }
+  const G = K.newGame(questions, { ...opts, lang: K.lang }); let room = null; if (!opts.hand) { room = await CappyRoom.create(CFG()); if (opts.teams) room.setTeams(V.TEAMS().slice(0, opts.teams), 'auto'); }
   K.lesson = new Lesson(G, room, opts.hand ? 'both' : view); if (opts.hand) K.go(G, 'question'); return K.lesson.start();
 };
 /** Powrót po odświeżeniu karty. */
 K.resumeLesson = async () => {
   let o; try { o = JSON.parse(sessionStorage.getItem('ktl.game')); } catch (e) { } if (!o || !o.G || o.G.v !== 1) return false; let room = null;
-  if (o.room) { room = await KapiRoom.resumeHost(CFG()).catch(() => null); if (!room || room.code !== o.room) { sessionStorage.removeItem('ktl.game'); if (o.G.items.some(i => i.seen) && !o.G.stored) { const l = new Lesson(o.G, null, 'panel'); l.finish(); } return false; } }
+  if (o.room) { room = await CappyRoom.resumeHost(CFG()).catch(() => null); if (!room || room.code !== o.room) { sessionStorage.removeItem('ktl.game'); if (o.G.items.some(i => i.seen) && !o.G.stored) { const l = new Lesson(o.G, null, 'panel'); l.finish(); } return false; } }
   K.lesson = new Lesson(o.G, room, o.view); if (o.G.stored) K.lesson.map = K.store.get('maps', [])[0]; K.lesson.start(); return true;
 };
 
@@ -2628,8 +2628,8 @@ K.projector = () => {
 K.guest = room => {
   const el = h('div.phone'), root = $('app'); root.replaceChildren(el); document.body.dataset.view = 'phone'; history.replaceState(null, '', location.pathname + location.search); const A = { me: room.me }; let key = '', seq = -1, end = 0, over = false;
   const say = c => ({ correct: L('To właściwie poprawna odpowiedź albo prawie poprawna. Wymyśl błędną.', 'That is the correct answer, or nearly. Make up a wrong one.'), late: L('Czas minął.', 'Time is up.'), empty: L('Wpisz coś.', 'Write something.'), same: L('Każda odpowiedź musi być inna.', 'Each answer must be different.') })[c] || L('Nie udało się wysłać. Spróbuj jeszcze raz.', 'Sending failed. Try again.');
-  const act = async (type, d) => { try { const r = await room.send(type, d); if (r && r.err) { A.msg = say(r.err); draw(); return false; } A.msg = ''; A.edit = false; draw(); return true; } catch (e) { A.msg = KapiRoom.errorText(e, K.lang); draw(); return false; } };
-  Object.assign(A, { onEdit: () => { A.edit = true; draw(); }, onDraft: v => { A.draft = v; }, onPoint: p => { A.pt = p; const b = el.querySelector('button.go'); if (b) b.disabled = false; }, onTrap: async t => { if (await act('trap', { i: A.data.i, ...('pt' in t ? { pt: A.pt } : t) })) A.draft = ''; }, onWhy: (text, o) => act('why', { text, o }), onTT: d => act('tt', d), onVote: async id => { A.pick = id; draw(); try { await room.vote(id); A.msg = ''; } catch (e) { A.pick = null; A.msg = KapiRoom.errorText(e, K.lang); } draw(); } });
+  const act = async (type, d) => { try { const r = await room.send(type, d); if (r && r.err) { A.msg = say(r.err); draw(); return false; } A.msg = ''; A.edit = false; draw(); return true; } catch (e) { A.msg = CappyRoom.errorText(e, K.lang); draw(); return false; } };
+  Object.assign(A, { onEdit: () => { A.edit = true; draw(); }, onDraft: v => { A.draft = v; }, onPoint: p => { A.pt = p; const b = el.querySelector('button.go'); if (b) b.disabled = false; }, onTrap: async t => { if (await act('trap', { i: A.data.i, ...('pt' in t ? { pt: A.pt } : t) })) A.draft = ''; }, onWhy: (text, o) => act('why', { text, o }), onTT: d => act('tt', d), onVote: async id => { A.pick = id; draw(); try { await room.vote(id); A.msg = ''; } catch (e) { A.pick = null; A.msg = CappyRoom.errorText(e, K.lang); } draw(); } });
   const images = () => { const m = {}; for (const [k, v] of room.doc.entries()) if (/^img:/.test(k) && K.okImg(v)) m[k.slice(4)] = v; V.setImages(m); A.imgs = m; };
   const draw = () => {
     if (over) return; A.me = room.me; A.data = room.data || {}; const S = A.state; if (A.data.pilot && room.me.pilot) { const T = A.data.pilot; el.className = 'phone pilot'; T.S.left = 0; if (S) { T.S.left = Math.max(0, end - Date.now()); T.S.held = S.held; if (S.held) T.S.left = S.left; } T.imgs = A.imgs; K.mount(el, h('div.panel', V.panel(T, (n, ...a) => act('cmd', { n, a })))); return; }
@@ -2640,7 +2640,7 @@ K.guest = room => {
   const auto = setInterval(() => { const S = A.state; if (!S || S.ph !== 'traps' || S.held || !S.left || Date.now() < end - 300) return; const D = A.data || {}, t = (A.draft || '').trim(); if (A.auto !== S.seq && (!D.trap && !D.pt || A.edit)) { A.auto = S.seq; if (t) act('trap', { i: D.i, text: t }); else if (A.pt) act('trap', { i: D.i, pt: A.pt }); } }, 200);
   images(); room.on('doc', () => { images(); draw(); }); room.on('state', onState); room.on('data me round', draw);
   const homeTraps = async () => { const H = K.store.get('home', {}), list = Object.keys(H).map(id => ({ id, text: H[id] })); if (!list.length || !A.state || !A.state.opts || !A.state.opts.home || A.homeSent) return; A.homeSent = true; try { const r = await room.send('home', { list: list.slice(-20) }); if (r && r.n) { A.home = r.n; draw(); } } catch (e) { A.homeSent = false; } }; room.on('state', homeTraps);
-  room.on('status', s => { const n = $('net'); n.hidden = s !== 'reconnecting'; n.textContent = L('Łączę ponownie…', 'Reconnecting…'); }); room.on('end', () => { over = true; clearInterval(auto); $('net').hidden = true; const st = room.status; K.mount(el, h('div.pbody', K.capy('happy'), h('h1', st === 'ended' ? L('Lekcja zakończona', 'The lesson has ended') : KapiRoom.errorText(st, K.lang)), A.data && A.data.pts != null ? h('p', L('Twój wynik: ', 'Your score: '), h('b', A.data.pts)) : null, btn(L('Strona główna', 'Home page'), () => K.home(), 'big'))); });
+  room.on('status', s => { const n = $('net'); n.hidden = s !== 'reconnecting'; n.textContent = L('Łączę ponownie…', 'Reconnecting…'); }); room.on('end', () => { over = true; clearInterval(auto); $('net').hidden = true; const st = room.status; K.mount(el, h('div.pbody', K.capy('happy'), h('h1', st === 'ended' ? L('Lekcja zakończona', 'The lesson has ended') : CappyRoom.errorText(st, K.lang)), A.data && A.data.pts != null ? h('p', L('Twój wynik: ', 'Your score: '), h('b', A.data.pts)) : null, btn(L('Strona główna', 'Home page'), () => K.home(), 'big'))); });
   onState(room.state); draw(); homeTraps(); K.guestRoom = room;
 };
 K.Lesson = Lesson;
@@ -2665,7 +2665,7 @@ K.home = () => go(() => {
     h('section', h('h2', L('Jedno pytanie, około pięciu minut', 'One question, about five minutes')), h('ol.steps', [[L('Pytanie', 'Question'), L('Pojawia się na rzutniku albo na telefonach.', 'It appears on the projector or on phones.')], [L('Pułapki', 'Traps'), L('Każdy pisze jeden wiarygodny błąd. Nikt nie widzi cudzych.', 'Everyone writes one believable mistake. Nobody sees the others.')], [L('Wybór', 'Choice'), L('Podobne pomysły łączą się w grupy. Wybierasz trzy.', 'Similar ideas are grouped. You choose three.')], [L('Głosowanie', 'Vote'), L('Cztery odpowiedzi, jedna prawdziwa.', 'Four answers, one true.')], [L('Wyjaśnienie', 'Explanation'), L('Zawsze: co kusiło i dlaczego to błąd.', 'Always: why it tempted and why it is wrong.')]].map(x => h('li', h('b', x[0]), h('span', x[1]))))),
     h('section.two', h('div', h('h2', L('Mapy błędów i bank klasy', 'Misconception maps and class bank')), h('p', L('Porównaj wrzesień z czerwcem, wydrukuj kartkówkę z pułapek swojej klasy.', 'Compare September with June, or print a quiz made of your class’s own traps.')), btn(L('Otwórz mapy i bank', 'Open maps and bank'), () => K.maps())), h('div', h('h2', L('Bez telefonów też działa', 'It works without phones')), h('p', L('Klasa pisze na kartkach, a głosuje ręką lub kartą z literą.', 'The class writes on slips and votes by hand or letter card.')), btn(L('Wydrukuj karty A–D', 'Print A–D cards'), () => K.printPart(h('div.cards', [...'ABCD'].map(c => h('div', c))))))),
     h('section', h('h2', L('Pytania nauczycieli', 'Teachers ask')), [[L('Czy zbierane są dane uczniów?', 'Is pupil data collected?'), L('Nie ma kont ani nazwisk. Uczniowie dostają losowe pseudonimy. Wiadomości są szyfrowane i idą przez publiczne serwery pośredniczące, które nie widzą treści, ale widzą adresy IP. Mapa błędów zostaje w tej przeglądarce i nie zawiera pseudonimów.', 'There are no accounts or surnames. Pupils get random nicknames. Messages are encrypted and pass through public relay servers, which cannot read them but do see IP addresses. The misconception map stays in this browser and contains no nicknames.')], [L('Co, jeśli ktoś napisze coś głupiego?', 'What if someone writes something rude?'), L('Nic od uczniów nie trafia na rzutnik, dopóki tego nie wybierzesz. Podejrzane wpisy są oznaczone.', 'Nothing from pupils reaches the projector until you choose it. Suspicious entries are flagged.')], [L('Czy uczniowie nie zapamiętają błędów?', 'Won’t pupils remember the mistakes?'), L('Dlatego po każdym głosowaniu jest wyjaśnienie i nie da się go pominąć przypadkiem, a każdy może jednym zdaniem napisać, co jest nie tak w pułapce.', 'That is why every vote is followed by an explanation that cannot be skipped by accident, and everyone can write one sentence on what is wrong with the trap.')], [L('Mam jeden ekran, ten sam co na rzutniku.', 'My screen is mirrored on the projector.'), L('Dołącz swoim telefonem i oznacz go w panelu jako „To mój telefon”. Pułapki wybierzesz na telefonie, a klasa zobaczy tylko rzutnik.', 'Join with your phone and mark it in the panel as “This is my phone”. You choose traps on the phone and the class sees only the projector view.')]].map(x => h('details', { k: x[0].slice(0, 12) }, h('summary', x[0]), h('p', x[1])))));
-  if (window.KapiRoom) { const w = KapiRoom.support(); if (w) $('join').textContent = KapiRoom.errorText(w, K.lang); else KapiRoom.ui.join($('join'), K.CFG(), { lang: K.lang, nick: false, focus: !!KapiRoom.parseJoin(location.hash), onJoin: K.guest }); }
+  if (window.CappyRoom) { const w = CappyRoom.support(); if (w) $('join').textContent = CappyRoom.errorText(w, K.lang); else CappyRoom.ui.join($('join'), K.CFG(), { lang: K.lang, nick: false, focus: !!CappyRoom.parseJoin(location.hash), onJoin: K.guest }); }
 });
 
 /* ---------- przygotowanie lekcji ---------- */
@@ -2690,7 +2690,7 @@ K.setup = (top = true) => go(() => {
       P.paste ? h('form.own', { onsubmit: e => { e.preventDefault(); take(e.target.elements[0].value); } }, h('textarea', { k: 'paste', rows: 9, 'aria-label': L('Pytania', 'Questions'), placeholder: L('? Dlaczego niebo jest niebieskie?\n= Powietrze silniej rozprasza niebieskie światło\n! Wyjaśnienie na rzutnik\n- Odbija się w nim morze | dlaczego ta pułapka kusi', '? Why is the sky blue?\n= Air scatters blue light more strongly\n! Explanation for the projector\n- The sea is reflected in it | why this trap tempts') }), h('div.row', h('button.go', L('Dodaj pytania', 'Add questions')), btn(L('Zamknij', 'Close'), () => { P.paste = false; K.setup(false); }))) : null,
       h('ul.qlist', { k: 'ql', tabindex: 0, 'aria-label': L('Pytania do wyboru', 'Questions to choose from') }, pool.length ? pool.map(q => { const on = P.list.some(x => x.id === q.id); return h('li' + (on ? '.on' : ''), h('div', h('b', q.q), h('small', `${subj(q.s)}${q.l ? ' · ' + lvl(q.l) : ''} · `, q.a)), btn(on ? '✓' : '+', () => { if (on) P.list = P.list.filter(x => x.id !== q.id); else addQ(q); upd(); }, on ? 'on' : '', { 'aria-label': (on ? L('Usuń: ', 'Remove: ') : L('Dodaj: ', 'Add: ')) + q.q })); }) : h('li', L('Nic nie pasuje do filtrów.', 'Nothing matches the filters.')))),
     h('section.plan', h('h2', L(`Zestaw: ${P.list.length}`, `Set: ${P.list.length}`), P.list.length ? h('small', L(` ok. ${min} min`, ` about ${min} min`)) : null), P.list.length ? h('ol.chosen', P.list.map((q, i) => h('li', h('span', q.q, q.img ? h('small', L(' obrazek', ' picture')) : null), h('span.mv', btn('↑', () => { if (i) { [P.list[i - 1], P.list[i]] = [q, P.list[i - 1]]; upd(); } }, '', { 'aria-label': L('Wyżej', 'Move up'), disabled: !i }), btn(L('Popraw', 'Edit'), () => { P.own = { ...q }; K.setup(false); const f = document.querySelector('.own'); if (f) f.scrollIntoView({ block: 'center' }); }), btn('×', () => { P.list.splice(i, 1); upd(); }, '', { 'aria-label': L('Usuń', 'Remove') }))))) : h('p.hint', L('Dodaj pytania z listy albo wylosuj pięć.', 'Add questions from the list or pick five at random.')),
-      P.list.length ? h('div.row', btn(L('Zapisz zestaw do pliku', 'Save the set to a file'), () => K.save('KapiTrapLab-zestaw.json', JSON.stringify({ app: 'KapiTrapLab', kind: 'set', v: 1, questions: P.list }, null, 1))), K.twice(L('Wyczyść', 'Clear'), L('Na pewno?', 'Sure?'), () => { P.list = []; upd(); })) : null,
+      P.list.length ? h('div.row', btn(L('Zapisz zestaw do pliku', 'Save the set to a file'), () => K.save('CappyTrapLab-zestaw.json', JSON.stringify({ app: 'KapiTrapLab', kind: 'set', v: 1, questions: P.list }, null, 1))), K.twice(L('Wyczyść', 'Clear'), L('Na pewno?', 'Sure?'), () => { P.list = []; upd(); })) : null,
       h('h2', L('2. Jak gracie', '2. How you play')), K.seg(L('Sposób', 'Mode'), o.mode, [['room', L('Z telefonami', 'With phones')], ['hand', L('Bez telefonów', 'Without phones')]], v => set('mode', v), 'mode'),
       room ? [K.seg(L('Skąd pułapki', 'Where traps come from'), !!o.home, [[false, L('Piszemy na lekcji', 'Written in class')], [true, L('Z pracy domowej', 'From homework')]], v => set('home', v), 'home'), o.home ? h('div.note', h('p', L('Wyślij klasie link. Każdy dostanie połowę pytań z odpowiedziami, a na lekcji zagłosuje przy pozostałych. Pułapki zapisują się na telefonie, więc trzeba dołączyć z tego samego urządzenia.', 'Send the class the link. Everyone gets half of the questions with answers and votes on the rest in class. Traps are saved on the phone, so pupils must join from the same device.')), btn(L('Kopiuj link do pracy domowej', 'Copy the homework link'), () => { const Q = P.list.filter(q => !q.pt); if (!Q.length) return K.toast(L('Najpierw dodaj pytania (bez wskazywania na obrazku).', 'Add questions first (not picture-pointing ones).'), 1); K.copy(homeLink(Q)); }))
         : K.seg(L('Kto zna odpowiedź przed głosowaniem', 'Who knows the answer before the vote'), o.know, [['hidden', L('Nikt', 'Nobody')], ['halves', L('Tylko piszący pułapki', 'Only trap writers')], ['shown', L('Wszyscy', 'Everyone')]], v => set('know', v), 'know'), o.home ? null : h('p.hint', { hidden: L('Klasa pisze, co jej zdaniem ktoś mógłby pomylić. Mapa błędów jest wtedy najbardziej szczera.', 'The class writes what someone could get wrong. This gives the most honest map.'), halves: L('Klasa dzieli się na dwie grupy z różnymi pytaniami. Grupa pisze pułapki do swojego i głosuje na cudze.', 'The class splits into two groups with different questions. Each writes traps for its own and votes on the other.'), shown: L('Najprościej, ale mało kto się nabierze. Dobre na powtórkę.', 'Simplest, but few will be fooled. Good for revision.') }[o.know]),
@@ -2708,7 +2708,7 @@ function take(txt) {
 async function start() {
   const o = P.opt, b = $('startb'), bk = store.get('bank', {}); b.disabled = true; b.textContent = L('Łączę…', 'Connecting…'); const list = P.list.map(q => ({ ...q, ct: bk[q.id] ? bk[q.id].t.slice(0, 5) : undefined }));
   try { await K.startLesson(list, { hand: o.mode === 'hand', home: o.mode === 'room' && o.home, know: o.know, tq: o.tq, tt: o.tt, tv: o.tv, teams: o.mode === 'room' ? +o.teams : 0, reflect: o.reflect, rank: o.rank }, o.screen === 'one' ? 'stage' : 'panel'); screen = () => K.lesson && K.lesson.draw(); }
-  catch (e) { if (!e.code) console.error(e); K.setup(false); $('serr').textContent = KapiRoom.errorText(e, K.lang) + ' ' + L('Możesz też zagrać bez telefonów.', 'You can also play without phones.'); }
+  catch (e) { if (!e.code) console.error(e); K.setup(false); $('serr').textContent = CappyRoom.errorText(e, K.lang) + ' ' + L('Możesz też zagrać bez telefonów.', 'You can also play without phones.'); }
 }
 
 /* ---------- praca domowa: pytania w linku, pułapki na telefonie ucznia ---------- */
@@ -2740,21 +2740,21 @@ function drawMaps() {
   const Ms = store.get('maps', []).map(K.cleanMap).filter(Boolean), bank = store.get('bank', {}), ids = Object.keys(bank), row = (M, i) => h('li', h('div', h('b', M.title || L('Lekcja', 'Lesson')), h('small', `${K.date(M.at)} · ${K.n(M.questions.length, 'pytanie pytania pytań', 'question questions')}`)), btn(L('Otwórz', 'Open'), () => { mv.open = i; drawMaps(); window.scrollTo(0, 0); }), btn(L('Porównaj', 'Compare'), () => { mv.cmp = (mv.cmp || []).includes(i) ? mv.cmp.filter(x => x !== i) : [...(mv.cmp || []), i].slice(-2); drawMaps(); }, (mv.cmp || []).includes(i) ? 'on' : '', { 'aria-pressed': (mv.cmp || []).includes(i) }), btn(L('Zmień nazwę', 'Rename'), () => { const n = prompt(L('Nazwa mapy', 'Map name'), M.title); if (n != null) { Ms[i].title = K.str(n, 80); store.set('maps', Ms); drawMaps(); } }), K.twice(L('Usuń', 'Delete'), L('Na pewno?', 'Sure?'), () => { Ms.splice(i, 1); store.set('maps', Ms); mv.cmp = null; drawMaps(); }));
   if (mv.open != null && Ms[mv.open]) return show('maps', btn(L('← Wszystkie mapy', '← All maps'), () => { mv.open = null; drawMaps(); }, 'link'), K.mapView(Ms[mv.open]));
   const two = mv.cmp && mv.cmp.length === 2 && mv.cmp.map(i => Ms[i]).sort((a, b) => a.at - b.at), C = two && K.compareMaps(...two), pc = v => v == null ? '–' : v + '%';
-  show('maps', back(), h('h1', L('Mapy błędów i bank klasy', 'Misconception maps and class bank')), h('p.hint', L('Wszystko jest zapisane tylko w tej przeglądarce. Ważne mapy zapisz do pliku.', 'Everything is stored only in this browser. Save important maps to a file.')), h('div.row', btn(L('Wczytaj mapę z pliku', 'Load a map from a file'), () => K.open('.json', async f => { const M = K.cleanMap(JSON.parse(await f.text())); if (!M) return K.toast(L('To nie jest mapa z KapiTrapLab.', 'This is not a KapiTrapLab map.'), 1); store.set('maps', [M, ...Ms]); drawMaps(); }))),
+  show('maps', back(), h('h1', L('Mapy błędów i bank klasy', 'Misconception maps and class bank')), h('p.hint', L('Wszystko jest zapisane tylko w tej przeglądarce. Ważne mapy zapisz do pliku.', 'Everything is stored only in this browser. Save important maps to a file.')), h('div.row', btn(L('Wczytaj mapę z pliku', 'Load a map from a file'), () => K.open('.json', async f => { const M = K.cleanMap(JSON.parse(await f.text())); if (!M) return K.toast(L('To nie jest mapa z CappyTrapLab.', 'This is not a CappyTrapLab map.'), 1); store.set('maps', [M, ...Ms]); drawMaps(); }))),
     Ms.length ? h('ul.mlist', Ms.map(row)) : h('div.note', h('p', L('Mapa powstaje sama po każdej lekcji.', 'A map is created automatically after every lesson.')), btn(L('Poprowadź lekcję', 'Run a lesson'), () => K.setup(), 'go')), Ms.length > 1 && !two ? h('p.hint', L('Zaznacz „Porównaj” przy dwóch mapach z tymi samymi pytaniami.', 'Press “Compare” on two maps with the same questions.')) : null,
     two ? h('section.map', h('h2', L('Porównanie', 'Comparison')), h('p', `${two[0].title}, ${K.date(two[0].at)} → ${two[1].title}, ${K.date(two[1].at)}`), C.length ? C.map(q => h('section.mq', h('h3', q.q), h('p', L('Dobre odpowiedzi: ', 'Correct answers: '), h('b', `${pc(q.ra)} → ${pc(q.rb)}`)), h('table', h('thead', h('tr', [L('Pomysł', 'Idea'), L('Wymyśliło', 'Authors'), L('Nabrało się', 'Fooled')].map(t => h('th', { scope: 'col' }, t)))), h('tbody', q.ideas.map(d => h('tr', h('td', d.text), h('td.num', `${d.a} → ${d.b}`), h('td.num', `${pc(d.fa)} → ${pc(d.fb)}`))))))) : h('p', L('Te mapy nie mają wspólnych pytań.', 'These maps share no questions.'))) : null,
     h('section', h('h2', L(`Bank klasy: ${K.n(ids.length, 'pytanie pytania pytań', 'question questions')}`, `Class bank: ${K.n(ids.length, '', 'question questions')}`)), h('p', L('Najlepsze pułapki uczniów. Wracają jako podpowiedzi przy wyborze pułapek i mogą trafić do testu.', 'The best pupil traps. They return as suggestions when choosing traps and can go into a test.')), ids.length ? [h('div.row', btn(L('Zapisz bank do pliku', 'Save the bank to a file'), () => K.save('bank-klasy.json', JSON.stringify({ app: 'KapiTrapLab', kind: 'set', v: 1, questions: classQs().map(q => ({ ...q, img: undefined, pt: undefined, t: bank[q.id].t.map(t => t.slice(0, 2)) })) }, null, 1))), K.twice(L('Wyczyść bank', 'Clear the bank'), L('Usunąć wszystkie pułapki?', 'Delete all traps?'), () => { store.set('bank', {}); drawMaps(); })), h('ul.bank', ids.slice(0, 60).map(id => h('li', h('b', bank[id].q), h('ul', bank[id].t.slice(0, 6).map(t => h('li', t[0], h('small', L(` złapała ${t[2]} z ${t[3]}`, ` caught ${t[2]} of ${t[3]}`))))))))] : null));
 }
 
 /* ---------- start ---------- */
-const theme = t => { document.documentElement.dataset.theme = t; $('theme').textContent = t === 'dark' ? '☀' : '☾'; $('theme').setAttribute('aria-label', t === 'dark' ? L('Jasny wygląd', 'Light theme') : L('Ciemny wygląd', 'Dark theme')); }, labels = () => { document.documentElement.lang = K.lang; $('lang').textContent = K.lang === 'pl' ? 'EN' : 'PL'; $('lang').setAttribute('aria-label', K.lang === 'pl' ? 'English' : 'Polski'); document.title = L('KapiTrapLab – pułapki i mapa błędów klasy', 'KapiTrapLab – traps and a class misconception map'); theme(document.documentElement.dataset.theme); };
+const theme = t => { document.documentElement.dataset.theme = t; $('theme').textContent = t === 'dark' ? '☀' : '☾'; $('theme').setAttribute('aria-label', t === 'dark' ? L('Jasny wygląd', 'Light theme') : L('Ciemny wygląd', 'Dark theme')); }, labels = () => { document.documentElement.lang = K.lang; $('lang').textContent = K.lang === 'pl' ? 'EN' : 'PL'; $('lang').setAttribute('aria-label', K.lang === 'pl' ? 'English' : 'Polski'); document.title = L('CappyTrapLab – pułapki i mapa błędów klasy', 'CappyTrapLab – traps and a class misconception map'); theme(document.documentElement.dataset.theme); };
 K.boot = async () => {
   theme(store.get('theme', 'light')); labels(); $('theme').onclick = () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; store.set('theme', t); theme(t); if (K.lesson) K.lesson.toWindow(); }; $('lang').onclick = () => { K.lang = K.lang === 'pl' ? 'en' : 'pl'; store.set('lang', K.lang); labels(); if (K.guestRoom) return location.reload(); if (K.lesson) { K.lesson.joinUi = K.lesson.joinEl = K.lesson.ppl = null; return K.lesson.draw(); } P.list = P.list.map(q => { const b = K.BANK.find(x => x.id === q.id); return b ? K.bankQuestion(b, K.lang) : q; }); screen(); };
   window.addEventListener('dragover', e => e.preventDefault()); window.addEventListener('drop', e => e.preventDefault()); if (/[?&]rzutnik\b/.test(location.search) && window.opener) return K.projector();
-  const dom = /^#dom=([\w-]+)$/.exec(location.hash); if (dom) return K.homework(dom[1]); K.home(); if (!window.KapiRoom || KapiRoom.support()) return;
+  const dom = /^#dom=([\w-]+)$/.exec(location.hash); if (dom) return K.homework(dom[1]); K.home(); if (!window.CappyRoom || CappyRoom.support()) return;
   if (await K.resumeLesson().catch(() => false)) { screen = () => K.lesson && K.lesson.draw(); return; }
-  try { const g = await KapiRoom.resumeJoin(K.CFG()); if (g) K.guest(g); } catch (e) { if (e.code !== 'not-found') K.toast(KapiRoom.errorText(e, K.lang), 1); }
-  window.addEventListener('hashchange', () => { const d = /^#dom=([\w-]+)$/.exec(location.hash); if (d) K.homework(d[1]); else if (KapiRoom.parseJoin(location.hash) && !K.lesson) location.reload(); });
+  try { const g = await CappyRoom.resumeJoin(K.CFG()); if (g) K.guest(g); } catch (e) { if (e.code !== 'not-found') K.toast(CappyRoom.errorText(e, K.lang), 1); }
+  window.addEventListener('hashchange', () => { const d = /^#dom=([\w-]+)$/.exec(location.hash); if (d) K.homework(d[1]); else if (CappyRoom.parseJoin(location.hash) && !K.lesson) location.reload(); });
 };
 K.boot();
 })(window.KTL);

@@ -1,4 +1,4 @@
-/* KapiTrapLab: logika gry bez ekranu i sieci. Działa w przeglądarce (window.KTL) i w Node (testy).
+/* CappyTrapLab: logika gry bez ekranu i sieci. Działa w przeglądarce (window.KTL) i w Node (testy).
    Pytanie: { id, s: przedmiot, l: poziom, q, a: poprawna, e: wyjaśnienie, t: [[pułapka, dlaczego kusi], …], img?, pt?: [x, y] (poprawne miejsce na obrazku) } */
 (function (root) {
   'use strict';

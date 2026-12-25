@@ -1,4 +1,4 @@
-/* KapiTrapLab: sosnowa deseczka pułapki, czerwony nadruk, stalowa sprężyna */
+/* CappyTrapLab: sosnowa deseczka pułapki, czerwony nadruk, stalowa sprężyna */
 :root{--pine:#ecc98f;--grain:#dfb775;--ink:#28180f;--dim:#654a35;--red:#9c180e;--redfg:#fff;--paper:#fffdf9;--card:#fffdf9;--line:#b98f56;--steel:#5e6a73;--ok:#14603d;--okbg:#dff0e4;--bad:#fbe3dc;--focus:#1552c0;--page:#f7f1e7;
 --slab:Rockwell,"Rockwell Nova","Roboto Slab","Noto Serif",Georgia,serif;--sans:system-ui,"Segoe UI",Roboto,sans-serif;color-scheme:light}
 :root[data-theme=dark]{--pine:#2f2219;--grain:#392a1f;--ink:#f6e9d8;--dim:#cfb596;--red:#ff9c85;--redfg:#2a0c06;--paper:#3a2b21;--card:#3a2b21;--line:#77593b;--steel:#9fadb7;--ok:#8fdcb0;--okbg:#1f3d2d;--bad:#55261c;--focus:#9cc2ff;--page:#231913;color-scheme:dark}
