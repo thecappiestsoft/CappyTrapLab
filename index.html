@@ -3,19 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="cappy-a11y" content="v1">
 <title>CappyTrapLab – pułapki i mapa błędów klasy</title>
 <meta name="description" content="Uczniowie wymyślają przekonujące błędne odpowiedzi, a klasa głosuje na żywo. Nauczyciel dostaje mapę błędnych przekonań. Za darmo, bez kont.">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/cappy-a11y.css">
 </head>
 <body>
-<div id="top"><button id="lang" type="button">EN</button><button id="theme" type="button">☾</button></div>
-<div id="net" role="status" hidden></div>
+<a class="skip-link" href="#main">Przejdź do treści</a>
+<div id="a11y-polite" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+<div id="a11y-alert" class="sr-only" role="alert"></div>
+<nav id="top"><button id="lang" type="button">EN</button><button id="theme" type="button">☾</button></nav>
+<div id="net" hidden></div>
 <div id="app"></div>
-<div id="toast" role="status"></div>
+<div id="toast"></div>
 <div id="print"></div>
 <footer>© 2026 <a href="https://cappysoft.pl">CappySoft.pl</a></footer>
 <noscript>CappyTrapLab wymaga JavaScriptu. This app needs JavaScript.</noscript>
+<script src="js/cappy-a11y.js"></script>
 <script src="js/kapi-room.js"></script>
 <script src="js/core.js"></script>
 <script src="js/bank.js"></script>
