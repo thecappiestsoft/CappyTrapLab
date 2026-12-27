@@ -18,11 +18,11 @@ Błędy WCAG w axe przed i po poprawkach: 168 → 0. Liczone łącznie na wszyst
 - [x] Etapy lekcji, wynik odpowiedzi, zapis głosu i ostatnie 10 sekund są ogłaszane (4.1.3)
 - [x] Poprawna odpowiedź i pułapka mają napis, nie tylko kolor (1.4.1)
 - [x] Czas można wydłużyć i wstrzymać (2.2.1), zegar pulsuje najwyżej 5 sekund (2.2.2)
+- [x] Obrazek przy pytaniu ma własny opis; wpisuje go nauczyciel, a gotowe pytania mają opisy (1.1.1)
 
 ## Do zrobienia
 
 - [ ] Test z NVDA i ręczny test klawiaturą.
-- [ ] Pole na własny opis obrazka przy pytaniu. Teraz każdy obrazek ma ogólny opis „Obrazek do pytania” (1.1.1).
 
 ## Znane ograniczenia
 

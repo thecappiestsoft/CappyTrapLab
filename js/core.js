@@ -73,7 +73,7 @@
   function cleanQuestion(x) {
     if (!x || typeof x !== 'object') return null; const q = { id: str(x.id, 40), s: str(x.s, 20) || 'own', l: str(x.l, 12), q: str(x.q, 400), a: str(x.a, 300), e: str(x.e, 800), t: [] };
     for (const t of Array.isArray(x.t) ? x.t.slice(0, 12) : []) { const v = Array.isArray(t) ? [str(t[0], 200), str(t[1], 300)] : [str(t, 200), '']; if (Array.isArray(t) && okPt(t[2])) v.push(t[2]); if (v[0]) q.t.push(v); }
-    if (x.x) q.x = 1; if (okImg(x.img)) q.img = x.img; if (okPt(x.pt) && q.img) q.pt = x.pt;
+    if (x.x) q.x = 1; if (okImg(x.img)) { q.img = x.img; const o = str(x.alt, 300); if (o) { q.alt = o; const k = globalThis.KTL; if (k && k.ALT) k.ALT.set(q.img, o); } } if (okPt(x.pt) && q.img) q.pt = x.pt;
     if (!q.q || !q.a) return null; if (!q.id) q.id = qid(q.q); return q;
   }
 
