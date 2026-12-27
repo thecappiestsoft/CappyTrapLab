@@ -14,6 +14,6 @@
     }
   };
   /** Pytanie z banku w wybranym języku, gotowe do gry. */
-  K.bankQuestion = (x, lang) => { const v = x[lang] || x.pl; return { id: x.id, s: x.s, l: x.l, q: v.q, a: v.a, e: v.e, t: v.t, ...(x.x ? { x: 1 } : {}), ...(x.img ? { img: typeof x.img === 'function' ? x.img(lang) : x.img, pt: x.pt } : {}) }; };
+  K.bankQuestion = (x, lang) => { const v = x[lang] || x.pl; return { id: x.id, s: x.s, l: x.l, q: v.q, a: v.a, e: v.e, t: v.t, ...(x.x ? { x: 1 } : {}), ...(x.img ? { ...(() => { const img = typeof x.img === 'function' ? x.img(lang) : x.img, alt = x.alt && x.alt[lang === 'en' ? 1 : 0]; if (alt && K.ALT) K.ALT.set(img, alt); return { img, pt: x.pt, ...(alt ? { alt } : {}) }; })() } : {}) }; };
   if (typeof module !== 'undefined') module.exports = K;
 })(typeof window !== 'undefined' ? window : globalThis);

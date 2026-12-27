@@ -28,4 +28,14 @@ add('komorka', 'sp', e => `<rect x="70" y="60" width="660" height="480" rx="60" 
   ['To uproszczona komórka roślinna. Wskaż miejsce, w którym zachodzi fotosynteza.', 'Chloroplast (zielony, z paskami)', 'W chloroplastach jest chlorofil, który pochłania światło. Mitochondrium odpowiada za oddychanie komórkowe.'],
   ['This is a simplified plant cell. Point to where photosynthesis takes place.', 'The chloroplast (green, with stripes)', 'Chloroplasts contain chlorophyll, which absorbs light. Mitochondria handle cellular respiration.'],
   [['Mitochondrium', 'The mitochondrion', 'Też zajmuje się energią i ma pofałdowane wnętrze, więc łatwo je pomylić.', 'It also deals with energy and has a folded inside, so it is easily mixed up.', [0.25, 0.733]], ['Jądro komórkowe', 'The nucleus', 'Steruje komórką, więc wydaje się, że wszystko dzieje się w nim.', 'It controls the cell, so everything seems to happen there.', [0.2375, 0.317]], ['Wodniczka', 'The vacuole', 'Jest największa i pełna wody potrzebnej w fotosyntezie, ale tylko ją magazynuje.', 'It is the largest and holds water needed for photosynthesis, but only stores it.', [0.5375, 0.517]]]);
+/* opisy obrazków dla osób, które ich nie widzą; bez zdradzania odpowiedzi */
+const OPIS = {
+  wykres: ['Wykres drogi w czasie. Linia zaczyna się w lewym dolnym rogu i ma kilka odcinków o różnym nachyleniu, w tym jeden poziomy.', 'A distance–time graph. The line starts in the bottom left corner and has several sections of different steepness, one of them flat.'],
+  rzut: ['Tor piłki w kształcie łuku: wznosi się od lewej, osiąga szczyt pośrodku i opada w prawo.', 'The path of a ball, shaped like an arch: it rises from the left, peaks in the middle and falls to the right.'],
+  os: ['Pozioma oś liczbowa z liczbami od 0 do 4 w równych odstępach.', 'A horizontal number line with the numbers 0 to 4, evenly spaced.'],
+  wahadlo: ['Wahadło na nitce zawieszone u góry. Kulka wychyla się w lewo i w prawo, a tor jest łukiem.', 'A pendulum hanging on a string from the top. The bob swings left and right along an arc.'],
+  noc: ['Ziemia widziana znad bieguna północnego. Słońce świeci z lewej strony, więc lewa połowa jest jasna, a prawa ciemna.', 'The Earth seen from above the North Pole. The Sun shines from the left, so the left half is bright and the right half is dark.'],
+  komorka: ['Uproszczona komórka roślinna ze ścianą, dużą wodniczką, jądrem, chloroplastem i mitochondrium.', 'A simplified plant cell with a wall, a large vacuole, a nucleus, a chloroplast and a mitochondrion.']
+};
+for (const q of K.BANK) if (q.s === 'obr' && OPIS[q.id.slice(4)]) q.alt = OPIS[q.id.slice(4)];
 })(typeof window !== 'undefined' ? window.KTL : globalThis.KTL);
